@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lavanda Curătătorie & Spălătorie Cluj-Napoca</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f0f9ff;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #bae6fd;
+      --accent: #06b6d4;
+      --navy: #1e3a5f;
+      --navy-dark: #0f172a;
+      --white: #ffffff;
+      --bg: #f0f9ff;
+      --bg-alt: #e0f2fe;
+      --gray: #64748b;
+      --gray-light: #f8fafc;
+      --border: #e2e8f0;
+      --bubble: rgba(2, 132, 199, 0.08);
+      --shadow: 0 4px 24px rgba(2,132,199,0.10);
+      --shadow-lg: 0 12px 40px rgba(2,132,199,0.18);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .section-tag {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--bubble);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--primary); }
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--gray);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(2,132,199,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(2,132,199,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ===== DEMO BANNER ===== */
+    #demo-banner {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 99999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: sticky;
+      top: 48px;
+      z-index: 9000;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    nav.scrolled {
+      box-shadow: var(--shadow);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 14px rgba(2,132,199,0.3);
+    }
+    .nav-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray);
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta { margin-left: 8px; }
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15,23,42,0.96);
+      z-index: 8999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--primary-light); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0284c7 100%);
+    }
+    .hero-bubbles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      animation: floatBubble linear infinite;
+    }
+    .bubble:nth-child(1)  { width:80px;  height:80px;  left:8%;  bottom:-80px;  animation-duration:14s; animation-delay:0s; }
+    .bubble:nth-child(2)  { width:130px; height:130px; left:22%; bottom:-130px; animation-duration:18s; animation-delay:2s; }
+    .bubble:nth-child(3)  { width:60px;  height:60px;  left:40%; bottom:-60px;  animation-duration:11s; animation-delay:4s; }
+    .bubble:nth-child(4)  { width:100px; height:100px; left:58%; bottom:-100px; animation-duration:16s; animation-delay:1s; }
+    .bubble:nth-child(5)  { width:50px;  height:50px;  left:72%; bottom:-50px;  animation-duration:13s; animation-delay:6s; }
+    .bubble:nth-child(6)  { width:150px; height:150px; left:85%; bottom:-150px; animation-duration:20s; animation-delay:3s; }
+    .bubble:nth-child(7)  { width:40px;  height:40px;  left:92%; bottom:-40px;  animation-duration:9s;  animation-delay:5s; }
+    @keyframes floatBubble {
+      0%   { transform: translateY(0) rotate(0deg); opacity:0.07; }
+      50%  { opacity: 0.12; }
+      100% { transform: translateY(-110vh) rotate(720deg); opacity:0; }
+    }
+    .hero-wave {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 80px 0 120px;
+    }
+    .hero-content { color: var(--white); }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--primary-light);
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: #22d3ee;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(36px, 5.5vw, 58px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .hero-title .highlight {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: var(--white);
+      color: var(--primary);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      padding: 15px 34px;
+      border-radius: 50px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+      transition: var(--transition);
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    }
+    .btn-hero-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      padding: 15px 34px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.4);
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .btn-hero-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      color: var(--white);
+      transition: transform 0.3s;
+    }
+    .hero-card:hover { transform: translateX(8px); }
+    .hero-card-icon { font-size: 28px; margin-bottom: 10px; }
+    .hero-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .hero-card-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+    }
+    .hero-stat {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .hero-stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #38bdf8;
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+    }
+
+    /* ===== FEATURES STRIP ===== */
+    .features-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .features-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .strip-item-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    /* ===== DESPRE NOI ===== */
+    .despre {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .despre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .despre-foto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .foto-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+    .foto-card.large { grid-row: span 2; aspect-ratio: unset; }
+    .foto-card-label {
+      background: rgba(0,0,0,0.5);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .foto-exterior  { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .foto-interior  { background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%); }
+    .foto-utilaje   { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .foto-echipa    { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .despre-content {}
+    .despre-lista {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .despre-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--primary);
+      transition: var(--transition);
+    }
+    .despre-item:hover {
+      background: var(--bg-alt);
+      transform: translateX(4px);
+    }
+    .despre-item-icon {
+      font-size: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .despre-item-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .despre-item-text {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ===== SERVICII ===== */
+    .servicii {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+    .servicii-header { text-align: center; margin-bottom: 60px; }
+    .servicii-header .section-subtitle { margin: 0 auto; }
+    .servicii-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .serviciu-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .serviciu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s;
+    }
+    .serviciu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .serviciu-card:hover::before { transform: scaleX(1); }
+    .serviciu-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--bg);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    .serviciu-card:hover .serviciu-icon {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .serviciu-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .serviciu-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .serviciu-pret {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+    }
+    .serviciu-card:hover .serviciu-pret {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    /* ===== PROCES ===== */
+    .proces {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .proces-header { text-align: center; margin-bottom: 70px; }
+    .proces-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+    .proces-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(12.5% + 36px);
+      right: calc(12.5% + 36px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-light), var(--primary), var(--primary-light));
+    }
+    .pas {
+      text-align: center;
+      position: relative;
+    }
+    .pas-num {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      background: var(--white);
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      position: relative;
+      z-index: 1;
+      transition: var(--transition);
+    }
+    .pas:hover .pas-num {
+      background: var(--primary);
+      color: var(--white);
+      transform: scale(1.1);
+      box-shadow: 0 6px 24px rgba(2,132,199,0.35);
+    }
+    .pas-icon { font-size: 26px; }
+    .pas-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .pas-text {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ===== PRETURI ===== */
+    .preturi {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      position: relative;
+      overflow: hidden;
+    }
+    .preturi::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(2,132,199,0.15);
+    }
+    .preturi::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(6,182,212,0.10);
+    }
+    .preturi-header { text-align: center; margin-bottom: 60px; }
+    .preturi-header .section-title { color: var(--white); }
+    .preturi-header .section-subtitle { color: rgba(255,255,255,0.65); margin: 0 auto; }
+    .preturi-header .section-tag {
+      color: var(--primary-light);
+      background: rgba(2,132,199,0.2);
+    }
+    .preturi-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+    .preturi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .pret-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+    .pret-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+      border-color: rgba(2,132,199,0.5);
+    }
+    .pret-articol {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .pret-detalii {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .pret-valoare {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .pret-valoare span {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.5);
+    }
+    .pret-nota {
+      text-align: center;
+      margin-top: 40px;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== PICKUP & DELIVERY ===== */
+    .pickup {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    .pickup-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .pickup-content { color: var(--white); }
+    .pickup-content .section-tag {
+      color: #e0f2fe;
+      background: rgba(255,255,255,0.15);
+    }
+    .pickup-content .section-title { color: var(--white); }
+    .pickup-content .section-subtitle { color: rgba(255,255,255,0.8); }
+    .pickup-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .pickup-feature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,0.9);
+      font-size: 15px;
+    }
+    .pickup-feature-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .pickup-form-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .pickup-form-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray);
+      letter-spacing: 0.5px;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2,132,199,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 6px;
+    }
+    .form-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(2,132,199,0.35);
+    }
+
+    /* ===== RECENZII ===== */
+    .recenzii {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+    .recenzii-header { text-align: center; margin-bottom: 60px; }
+    .recenzii-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .recenzie-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      position: relative;
+    }
+    .recenzie-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 80px;
+      color: var(--bg-alt);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .recenzie-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+    .recenzie-stele {
+      color: #f59e0b;
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .recenzie-text {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .recenzent {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .recenzent-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .av1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .av2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .av3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .recenzent-info {}
+    .recenzent-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+    .recenzent-detaliu {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    /* ===== CONTACT & HARTA ===== */
+    .contact {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .contact-header { text-align: center; margin-bottom: 60px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .contact-item:hover {
+      border-color: var(--primary-light);
+      background: var(--bg-alt);
+    }
+    .contact-item-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .contact-item-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 5px;
+    }
+    .contact-item-value {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+    }
+    .contact-item-sub {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 3px;
+    }
+    .contact-map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    /* ===== PROGRAM ===== */
+    .program-table {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    .program-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 4px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .program-row:last-child { border-bottom: none; }
+    .program-zi { font-weight: 600; color: var(--navy); }
+    .program-ore { color: var(--primary); font-weight: 700; font-family: 'Montserrat', sans-serif; }
+    .program-ore.inchis { color: var(--gray); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.65);
+      padding: 60px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand {}
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .footer-logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .footer-logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .footer-logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .footer-social a:hover { background: var(--primary); }
+    .footer-col-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      text-decoration: none;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--primary-light); }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-contact-item span:first-child { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      font-size: 12px;
+    }
+    .footer-bottom-right {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-bottom a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom a:hover { color: var(--primary-light); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .servicii-grid { grid-template-columns: repeat(2, 1fr); }
+      .preturi-grid  { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid   { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 900px) {
+      .hero-inner         { grid-template-columns: 1fr; gap: 40px; padding: 60px 0 80px; }
+      .hero-visual        { display: none; }
+      .despre-grid        { grid-template-columns: 1fr; }
+      .despre-foto-grid   { max-width: 500px; }
+      .proces-steps       { grid-template-columns: repeat(2, 1fr); }
+      .proces-steps::before { display: none; }
+      .pickup-inner       { grid-template-columns: 1fr; }
+      .recenzii-grid      { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+      .contact-grid       { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .servicii-grid { grid-template-columns: 1fr; }
+      .preturi-grid  { grid-template-columns: 1fr; }
+      .footer-grid   { grid-template-columns: 1fr; }
+      .hero-title    { font-size: 34px; }
+      .form-row      { grid-template-columns: 1fr; }
+      .hero-stats    { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .proces-steps       { grid-template-columns: 1fr; }
+      .features-strip-inner { flex-direction: column; align-items: flex-start; padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<style>
+  @media (max-width: 600px) {
+    #demo-banner { padding: 8px 10px !important; font-size: 13px !important; }
+    #demo-banner .hide-on-mobile { display: none !important; }
+    #nav { top: 34px !important; }
+  }
+</style>
+<div id="demo-banner" style="
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-family: sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 99999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+">
+  🌐 <strong>Site demo</strong>
+  <span class="hide-on-mobile"> — Acesta este un exemplu de cum ar putea arăta site-ul afacerii dvs. &nbsp;|&nbsp; <span style="opacity:0.85;">Design personalizat · Livrat în 3-5 zile · Prețuri accesibile</span></span>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">🫧</div>
+        <div class="nav-logo-text">
+          Lavanda
+          <span>Curătătorie & Spălătorie</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#despre">Despre noi</a></li>
+        <li><a href="#servicii">Servicii</a></li>
+        <li><a href="#preturi">Prețuri</a></li>
+        <li><a href="#livrare">Ridicare & Livrare</a></li>
+        <li><a href="#recenzii">Recenzii</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:+40742318647" class="nav-phone nav-cta">
+        📞 +40 742 318 647
+      </a>
+      <button class="hamburger" id="menuBtn" aria-label="Meniu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">✕</button>
+  <a href="#despre"   onclick="closeMobile()">Despre noi</a>
+  <a href="#servicii" onclick="closeMobile()">Servicii</a>
+  <a href="#preturi"  onclick="closeMobile()">Prețuri</a>
+  <a href="#livrare"  onclick="closeMobile()">Ridicare & Livrare</a>
+  <a href="#recenzii" onclick="closeMobile()">Recenzii</a>
+  <a href="#contact"  onclick="closeMobile()">Contact</a>
+  <a href="tel:+40742318647" style="color:#38bdf8;">📞 +40 742 318 647</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bubbles">
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">Curătătorie profesională din 2011</div>
+        <h1 class="hero-title">
+          Hainele tale,<br>
+          <span class="highlight">impecabile</span><br>
+          de fiecare dată
+        </h1>
+        <p class="hero-desc">
+          Lavanda Curătătorie oferă servicii de curătătorie chimică, spălătorie și calcat pentru hainele tale prețioase. Tehnologie modernă, produse ecologice, rezultate garantate în Cluj-Napoca.
+        </p>
+        <div class="hero-actions">
+          <a href="#livrare" class="btn-hero-primary">🫧 Comandă online</a>
+          <a href="#servicii" class="btn-hero-outline">📋 Vezi servicii</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="14">0</span>
+            <div class="hero-stat-label">Ani de experiență</div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="8400">0</span>
+            <div class="hero-stat-label">Clienți mulțumiți</div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-count="98">0</span>
+            <div class="hero-stat-label">% Satisfacție</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">♻️</div>
+          <div class="hero-card-title">Produse 100% ecologice</div>
+          <div class="hero-card-text">Folosim detergenți biodegradabili și solvenți ecologici care protejează fibrele hainelor și mediul înconjurător.</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🚐</div>
+          <div class="hero-card-title">Ridicare & livrare la domiciliu</div>
+          <div class="hero-card-text">Venim noi la tine — ridicăm și livrăm hainele curate direct acasă sau la birou, în tot Cluj-Napoca.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+  </svg>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="container">
+    <div class="features-strip-inner">
+      <div class="strip-item">
+        <div class="strip-item-icon">⚡</div>
+        <span>Termen express 24h</span>
+      </div>
+      <div class="strip-item">
+        <div class="strip-item-icon">🌿</div>
+        <span>Produse ecologice</span>
+      </div>
+      <div class="strip-item">
+        <div class="strip-item-icon">🚐</div>
+        <span>Ridicare & livrare gratuită</span>
+      </div>
+      <div class="strip-item">
+        <div class="strip-item-icon">🛡️</div>
+        <span>Garanție 100% satisfacție</span>
+      </div>
+      <div class="strip-item">
+        <div class="strip-item-icon">💳</div>
+        <span>Plată card sau numerar</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESPRE NOI -->
+<section class="despre" id="despre">
+  <div class="container">
+    <div class="despre-grid">
+      <div class="despre-foto-grid reveal">
+        <div class="foto-card large foto-exterior">
+          <div class="foto-card-label">📷 Exterior magazin</div>
+        </div>
+        <div class="foto-card foto-interior">
+          <div class="foto-card-label">📷 Interior</div>
+        </div>
+        <div class="foto-card foto-utilaje">
+          <div class="foto-card-label">📷 Utilaje moderne</div>
+        </div>
+      </div>
+      <div class="despre-content reveal reveal-delay-2">
+        <div class="section-tag">Povestea noastră</div>
+        <h2 class="section-title">Grijă autentică pentru <span>hainele tale</span></h2>
+        <p class="section-subtitle">
+          Din 2011, Lavanda Curătătorie & Spălătorie este locul în care clujenii aduc hainele prețioase, costumele de firmă și piesele delicate care necesită un tratament special.
+        </p>
+        <div class="despre-lista">
+          <div class="despre-item">
+            <div class="despre-item-icon">🔬</div>
+            <div>
+              <div class="despre-item-title">Analiză textilă individuală</div>
+              <div class="despre-item-text">Fiecare articol este analizat înainte de tratare — identificăm fibra, petele și metoda optimă de curățare.</div>
+            </div>
+          </div>
+          <div class="despre-item">
+            <div class="despre-item-icon">🌡️</div>
+            <div>
+              <div class="despre-item-title">Utilaje profesionale de ultimă generație</div>
+              <div class="despre-item-text">Mașini de spălat industriale Miele Professional și echipamente de curătătorie chimică cu solvenți ecologici.</div>
+            </div>
+          </div>
+          <div class="despre-item">
+            <div class="despre-item-icon">👗</div>
+            <div>
+              <div class="despre-item-title">Specialist în articole delicate</div>
+              <div class="despre-item-text">Mătase, cachemire, lână, rochii de mireasă — tratăm cu grijă maximă piesele tale cele mai valoroase.</div>
+            </div>
+          </div>
+          <div class="despre-item">
+            <div class="despre-item-icon">📦</div>
+            <div>
+              <div class="despre-item-title">Ambalare profesională</div>
+              <div class="despre-item-text">Hainele curate sunt ambalate în folie protectoare și livrate pe umeraș, gata de purtat.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICII -->
+<section class="servicii" id="servicii">
+  <div class="container">
+    <div class="servicii-header reveal">
+      <div class="section-tag">Ce oferim</div>
+      <h2 class="section-title">Servicii <span>complete</span> de curățătorie</h2>
+      <p class="section-subtitle">De la curățătorie chimică la spălare delicată, calcat profesional și tratamente speciale — avem soluția potrivită pentru orice articol vestimentar.</p>
+    </div>
+    <div class="servicii-grid">
+      <div class="serviciu-card reveal reveal-delay-1">
+        <div class="serviciu-icon">🧥</div>
+        <div class="serviciu-name">Curățătorie chimică</div>
+        <div class="serviciu-desc">Curățare cu solvenți ecologici pentru articolele care nu pot fi spălate cu apă — costume, paltoane, jachete, rochii de seară.</div>
+        <div class="serviciu-pret">De la 45 RON/articol</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-2">
+        <div class="serviciu-icon">👔</div>
+        <div class="serviciu-name">Spălătorie profesională</div>
+        <div class="serviciu-desc">Spălare la temperaturi specifice etichetei, cu detergenți premium, pentru cămăși, bluze, pantaloni și articole de zi cu zi.</div>
+        <div class="serviciu-pret">De la 15 RON/articol</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-3">
+        <div class="serviciu-icon">🌸</div>
+        <div class="serviciu-name">Articole delicate</div>
+        <div class="serviciu-desc">Mătase, cachemire, lână merinos, dantele — tratament blând specializat pentru fibrele prețioase cu program manual.</div>
+        <div class="serviciu-pret">De la 55 RON/articol</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-1">
+        <div class="serviciu-icon">👰</div>
+        <div class="serviciu-name">Rochii de mireasă & seară</div>
+        <div class="serviciu-desc">Curățare și conservare pentru rochii de mireasă, rochii de bal și ținute de gală. Ambalare în cutii de conservare.</div>
+        <div class="serviciu-pret">De la 250 RON</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-2">
+        <div class="serviciu-icon">🛋️</div>
+        <div class="serviciu-name">Textile casnice</div>
+        <div class="serviciu-desc">Perdele, draperii, cuverturi, pături, perne de puf — spălare și calcare pentru toate textilele din casă.</div>
+        <div class="serviciu-pret">De la 25 RON/buc</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-3">
+        <div class="serviciu-icon">⚡</div>
+        <div class="serviciu-name">Serviciu Express 24h</div>
+        <div class="serviciu-desc">Ai nevoie urgentă de o ținută curată? Serviciul nostru express livrează în 24 de ore, cu program prioritar.</div>
+        <div class="serviciu-pret">+50% suprataxă urgență</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES -->
+<section class="proces" id="proces">
+  <div class="container">
+    <div class="proces-header reveal">
+      <div class="section-tag">Cum funcționează</div>
+      <h2 class="section-title">Simplu și <span>convenabil</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Procesul nostru este proiectat pentru a fi cât mai simplu pentru tine — de la preluare până la livrarea hainelor curate.</p>
+    </div>
+    <div class="proces-steps">
+      <div class="pas reveal reveal-delay-1">
+        <div class="pas-num"><span class="pas-icon">📞</span></div>
+        <div class="pas-title">Programează ridicarea</div>
+        <div class="pas-text">Sună-ne sau completează formularul online. Stabilim ora de ridicare convenabilă pentru tine.</div>
+      </div>
+      <div class="pas reveal reveal-delay-2">
+        <div class="pas-num"><span class="pas-icon">🚐</span></div>
+        <div class="pas-title">Ridicăm de la tine</div>
+        <div class="pas-text">Curierul nostru vine la adresa ta, ambalează și preia hainele în siguranță, cu bon de predare.</div>
+      </div>
+      <div class="pas reveal reveal-delay-3">
+        <div class="pas-num"><span class="pas-icon">🫧</span></div>
+        <div class="pas-title">Curățăm profesional</div>
+        <div class="pas-text">Fiecare articol este tratat individual cu metoda potrivită — curătătorie chimică, spălare sau calcare.</div>
+      </div>
+      <div class="pas reveal reveal-delay-4">
+        <div class="pas-num"><span class="pas-icon">✨</span></div>
+        <div class="pas-title">Livrăm impecabil</div>
+        <div class="pas-text">Hainele curate, ambalate și calcate, ajung direct la ușa ta în 2-3 zile lucrătoare (sau 24h express).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRETURI -->
+<section class="preturi" id="preturi">
+  <div class="container">
+    <div class="preturi-header reveal">
+      <div class="section-tag">Tarife transparente</div>
+      <h2 class="section-title">Prețuri <span>clare</span>, fără surprize</h2>
+      <p class="section-subtitle">Tarife competitive pentru servicii profesionale. Prețul final poate varia în funcție de gradul de pătare și tipul materialului.</p>
+    </div>
+    <div class="preturi-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab(event, 'imbracaminte')">Îmbrăcăminte</button>
+      <button class="tab-btn" onclick="switchTab(event, 'costume')">Costume & Sacouri</button>
+      <button class="tab-btn" onclick="switchTab(event, 'casnice')">Textile casnice</button>
+    </div>
+    <div id="tab-imbracaminte" class="preturi-grid tab-content">
+      <div class="pret-card reveal reveal-delay-1">
+        <div class="pret-articol">👔 Cămașă / Bluză</div>
+        <div class="pret-detalii">Spălare + calcare profesională</div>
+        <div class="pret-valoare">18 – 25 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card reveal reveal-delay-2">
+        <div class="pret-articol">👖 Pantaloni</div>
+        <div class="pret-detalii">Spălare + calcare cu dungă</div>
+        <div class="pret-valoare">22 – 32 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card reveal reveal-delay-3">
+        <div class="pret-articol">👗 Rochie simplă</div>
+        <div class="pret-detalii">Curățătorie chimică sau spălare</div>
+        <div class="pret-valoare">40 – 65 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card reveal reveal-delay-1">
+        <div class="pret-articol">🧣 Fustă</div>
+        <div class="pret-detalii">Spălare + calcare</div>
+        <div class="pret-valoare">22 – 35 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card reveal reveal-delay-2">
+        <div class="pret-articol">🧥 Jachetă ușoară</div>
+        <div class="pret-detalii">Curățătorie chimică</div>
+        <div class="pret-valoare">45 – 65 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card reveal reveal-delay-3">
+        <div class="pret-articol">🧤 Articole tricotate</div>
+        <div class="pret-detalii">Spălare delicată la mână</div>
+        <div class="pret-valoare">28 – 45 RON <span>/ buc</span></div>
+      </div>
+    </div>
+    <div id="tab-costume" class="preturi-grid tab-content" style="display:none;">
+      <div class="pret-card">
+        <div class="pret-articol">🤵 Costum bărbătesc</div>
+        <div class="pret-detalii">Sacou + pantalon, curățătorie chimică</div>
+        <div class="pret-valoare">85 – 120 RON <span>/ complet</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">👔 Sacou / Blazer</div>
+        <div class="pret-detalii">Curățătorie chimică + calcare</div>
+        <div class="pret-valoare">55 – 80 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🧥 Palton / Haină</div>
+        <div class="pret-detalii">Curățătorie chimică completă</div>
+        <div class="pret-valoare">75 – 110 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🌨️ Geacă de iarnă</div>
+        <div class="pret-detalii">Spălare + uscare profesională</div>
+        <div class="pret-valoare">65 – 90 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">👰 Rochie de mireasă</div>
+        <div class="pret-detalii">Tratament special + conservare</div>
+        <div class="pret-valoare">250 – 450 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🥻 Rochie de seară</div>
+        <div class="pret-detalii">Curățătorie chimică delicată</div>
+        <div class="pret-valoare">90 – 150 RON <span>/ buc</span></div>
+      </div>
+    </div>
+    <div id="tab-casnice" class="preturi-grid tab-content" style="display:none;">
+      <div class="pret-card">
+        <div class="pret-articol">🪟 Perdele / Draperii</div>
+        <div class="pret-detalii">Spălare + calcare + remontat</div>
+        <div class="pret-valoare">30 – 55 RON <span>/ m liniar</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🛏️ Cuvertură / Pătură</div>
+        <div class="pret-detalii">Spălare profesională</div>
+        <div class="pret-valoare">40 – 75 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🪶 Pernă de puf</div>
+        <div class="pret-detalii">Spălare + uscare + igienizare</div>
+        <div class="pret-valoare">35 – 55 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🧺 Cearșaf + față pernă</div>
+        <div class="pret-detalii">Spălare + calcare set</div>
+        <div class="pret-valoare">25 – 40 RON <span>/ set</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🛁 Halat de baie</div>
+        <div class="pret-detalii">Spălare profesională + parfumare</div>
+        <div class="pret-valoare">28 – 42 RON <span>/ buc</span></div>
+      </div>
+      <div class="pret-card">
+        <div class="pret-articol">🪑 Huse mobilier</div>
+        <div class="pret-detalii">Spălare pe tip material</div>
+        <div class="pret-valoare">45 – 90 RON <span>/ buc</span></div>
+      </div>
+    </div>
+    <p class="pret-nota reveal">* Prețurile sunt orientative și pot varia în funcție de gradul de pătare, tipul materialului și opțiunile suplimentare. Solicită ofertă personalizată.</p>
+  </div>
+</section>
+
+<!-- PICKUP & LIVRARE -->
+<section class="pickup" id="livrare">
+  <div class="container">
+    <div class="pickup-inner">
+      <div class="pickup-content reveal">
+        <div class="section-tag">Ridicare & Livrare</div>
+        <h2 class="section-title">Hainele curate vin<br>la tine acasă</h2>
+        <p class="section-subtitle">Nu mai pierde timp prețios — noi venim la tine, preluăm hainele și le livrăm curate, calcate și ambalate direct la ușa ta în tot Cluj-Napoca.</p>
+        <div class="pickup-features">
+          <div class="pickup-feature">
+            <div class="pickup-feature-icon">🗓️</div>
+            <span>Programare flexibilă — zilnic între 08:00 – 18:00</span>
+          </div>
+          <div class="pickup-feature">
+            <div class="pickup-feature-icon">🆓</div>
+            <span>Ridicare și livrare <strong>GRATUITĂ</strong> la comenzi de peste 100 RON</span>
+          </div>
+          <div class="pickup-feature">
+            <div class="pickup-feature-icon">📲</div>
+            <span>Notificări SMS/WhatsApp la fiecare etapă</span>
+          </div>
+          <div class="pickup-feature">
+            <div class="pickup-feature-icon">⚡</div>
+            <span>Express 24h disponibil pentru urgențe</span>
+          </div>
+          <div class="pickup-feature">
+            <div class="pickup-feature-icon">🌍</div>
+            <span>Acoperire în tot Cluj-Napoca și localitățile limitrofe</span>
+          </div>
+        </div>
+      </div>
+      <div class="pickup-form-box reveal reveal-delay-2">
+        <div class="pickup-form-title">Programează ridicarea 🚐</div>
+        <form onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Numele tău</label>
+              <input type="text" placeholder="Popescu Alexandru" />
+            </div>
+            <div class="form-group">
+              <label>Telefon</label>
+              <input type="tel" placeholder="+40 7xx xxx xxx" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Adresa de ridicare</label>
+            <input type="text" placeholder="Str. Horea 12, Cluj-Napoca" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Data preferată</label>
+              <input type="date" />
+            </div>
+            <div class="form-group">
+              <label>Interval orar</label>
+              <select>
+                <option>08:00 – 10:00</option>
+                <option>10:00 – 12:00</option>
+                <option>12:00 – 14:00</option>
+                <option>14:00 – 16:00</option>
+                <option>16:00 – 18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Articole de predat (descriere scurtă)</label>
+            <textarea placeholder="Ex: 2 cămăși, 1 costum, 3 bluze delicate..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">📞 Programează ridicarea</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENZII -->
+<section class="recenzii" id="recenzii">
+  <div class="container">
+    <div class="recenzii-header reveal">
+      <div class="section-tag">Ce spun clienții</div>
+      <h2 class="section-title">Peste 8.400 de clienți <span>mulțumiți</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Calitatea și seriozitatea noastră se reflectă în loialitatea clienților noștri din Cluj-Napoca.</p>
+    </div>
+    <div class="recenzii-grid">
+      <div class="recenzie-card reveal reveal-delay-1">
+        <div class="recenzie-stele">★★★★★</div>
+        <div class="recenzie-text">"Am adus costumul soțului meu, care avea o pată veche de vin roșu. Rezultatul a fost incredibil — arată ca nou! Personalul a fost extrem de profesionist și amabil. Recomand cu toată încrederea!"</div>
+        <div class="recenzent">
+          <div class="recenzent-avatar av1">IP</div>
+          <div class="recenzent-info">
+            <div class="recenzent-name">Ioana Popa</div>
+            <div class="recenzent-detaliu">Client fidel din 2018 · Cluj-Napoca</div>
+          </div>
+        </div>
+      </div>
+      <div class="recenzie-card reveal reveal-delay-2">
+        <div class="recenzie-stele">★★★★★</div>
+        <div class="recenzie-text">"Cel mai bun serviciu de curătătorie din Cluj! Am predus rochia de mireasă după nuntă, iar conservarea a ieșit perfectă. Prețul a fost corect față de calitatea serviciului. Mulțumesc echipei Lavanda!"</div>
+        <div class="recenzent">
+          <div class="recenzent-avatar av2">MC</div>
+          <div class="recenzent-info">
+            <div class="recenzent-name">Maria Cristea</div>
+            <div class="recenzent-detaliu">Client · Cluj-Napoca</div>
+          </div>
+        </div>
+      </div>
+      <div class="recenzie-card reveal reveal-delay-3">
+        <div class="recenzie-stele">★★★★★</div>
+        <div class="recenzie-text">"Serviciul de ridicare și livrare este extraordinar! Nu mai trebuie să fac drumuri. Hainele ajung perfect calcate și ambalate. Perdelele au ieșit impecabile — ca și când ar fi noi. Felicitări!"</div>
+        <div class="recenzent">
+          <div class="recenzent-avatar av3">AT</div>
+          <div class="recenzent-info">
+            <div class="recenzent-name">Andrei Toma</div>
+            <div class="recenzent-detaliu">Client fidel din 2020 · Cluj-Napoca</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & HARTA -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-header reveal">
+      <div class="section-tag">Ne găsești la</div>
+      <h2 class="section-title">Contact & <span>Locație</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">Suntem în inima Cluj-Napocai. Vino personal sau programează ridicarea direct de acasă.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Adresă</div>
+            <div class="contact-item-value">Str. Memorandumului 18</div>
+            <div class="contact-item-sub">Cluj-Napoca, 400114</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-1">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Telefon</div>
+            <div class="contact-item-value">+40 742 318 647</div>
+            <div class="contact-item-sub">Lun–Sâm, 08:00–18:00</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">contact@lavanda-curatorie.ro</div>
+            <div class="contact-item-sub">Răspundem în maxim 2 ore</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Program</div>
+            <div class="program-table">
+              <div class="program-row"><span class="program-zi">Luni – Vineri</span><span class="program-ore">08:00 – 18:30</span></div>
+              <div class="program-row"><span class="program-zi">Sâmbătă</span><span class="program-ore">09:00 – 15:00</span></div>
+              <div class="program-row"><span class="program-zi">Duminică</span><span class="program-ore inchis">Închis</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-map reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps?q=46.7712,23.6236&z=15&output=embed"
+          width="100%" height="100%" style="border:0;min-height:420px;"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-icon">🫧</div>
+          <div class="footer-logo-text">
+            Lavanda
+            <span>Curătătorie & Spălătorie</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          Servicii profesionale de curătătorie chimică și spălătorie din Cluj-Napoca din 2011. Produse ecologice, utilaje moderne, rezultate garantate.
+        </p>
+        <div class="footer-social">
+          <a href="#" title="Facebook">📘</a>
+          <a href="#" title="Instagram">📷</a>
+          <a href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Servicii</div>
+        <ul class="footer-links">
+          <li><a href="#servicii">Curătătorie chimică</a></li>
+          <li><a href="#servicii">Spălătorie profesională</a></li>
+          <li><a href="#servicii">Articole delicate</a></li>
+          <li><a href="#servicii">Rochii de mireasă</a></li>
+          <li><a href="#servicii">Textile casnice</a></li>
+          <li><a href="#servicii">Express 24h</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigare</div>
+        <ul class="footer-links">
+          <li><a href="#despre">Despre noi</a></li>
+          <li><a href="#proces">Cum funcționează</a></li>
+          <li><a href="#preturi">Prețuri</a></li>
+          <li><a href="#livrare">Ridicare & Livrare</a></li>
+          <li><a href="#recenzii">Recenzii clienți</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item"><span>📍</span><span>Str. Memorandumului 18, Cluj-Napoca</span></div>
+        <div class="footer-contact-item"><span>📞</span><span>+40 742 318 647</span></div>
+        <div class="footer-contact-item"><span>✉️</span><span>contact@lavanda-curatorie.ro</span></div>
+        <div class="footer-contact-item"><span>🕐</span><span>Lun–Vin 08:00–18:30 | Sâm 09:00–15:00</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Lavanda Curătătorie & Spălătorie SRL. Toate drepturile rezervate. | <em>Date fictive — site demo</em></span>
+      <div class="footer-bottom-right">
+        <a href="#">Politică confidențialitate</a>
+        <a href="#">Termeni și condiții</a>
+        <a href="#">ANPC</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== NAV SCROLL =====
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ===== HAMBURGER MENU =====
+  const menuBtn   = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuClose  = document.getElementById('menuClose');
+
+  menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // ===== INTERSECTION OBSERVER (scroll reveal) =====
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // ===== COUNT-UP STATS =====
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'));
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.floor(current).toLocaleString('ro-RO') + (el.dataset.suffix || '');
+        }, 16);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  // ===== TABS PRETURI =====
+  function switchTab(event, tabName) {
+    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).style.display = 'grid';
+    event.target.classList.add('active');
+  }
+
+  // ===== SMOOTH ANCHOR OFFSET (for sticky nav) =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 130;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
